@@ -1,0 +1,33 @@
+{
+  "folders": [
+    {
+      "name": "Study Pro",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.gradle": true,
+      "**/build": true,
+      "**/.kotlin": true,
+      "**/.android-preview": true,
+      "**/.DS_Store": true
+    },
+    "search.exclude": {
+      "**/.gradle": true,
+      "**/build": true,
+      "**/.kotlin": true,
+      "**/.build-outputs": true
+    },
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "files.eol": "\n"
+  },
+  "extensions": {
+    "recommendations": [
+      "fwcd.kotlin",
+      "vscjava.vscode-gradle",
+      "redhat.vscode-yaml"
+    ]
+  }
+}
