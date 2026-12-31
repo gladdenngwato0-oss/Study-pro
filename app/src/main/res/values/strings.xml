@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Study Pro</string>
+    <string name="brand_tagline">Zimbabwe O &amp; A Level Academy</string>
+    <string name="ai_preview_notice">AI Sample Preview — Live Gemini AI requires Firebase. Enable Firebase in AI Studio to connect live tutoring, timetable generation, and script marking.</string>
+    <string name="zimsec_disclaimer">Practice content is generated for study support and is not an official ZIMSEC past-paper question.</string>
+    <string name="cd_academy_crest">Study Pro Academy Crest</string>
+    <string name="cd_student_photo">Student profile photograph</string>
+    <string name="cd_exam_script_photo">Uploaded examination answer sheet photo</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Study Pro",
+  "description": "AI-powered educational institution, personalised learning platform, ZIMSEC syllabus library, examination system, and academic management platform for Zimbabwean O Level and A Level students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
