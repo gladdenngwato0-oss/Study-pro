@@ -1,0 +1,87 @@
+
+name: Study Pro - Advanced Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: study-pro-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile and Validate Study Pro
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify project files
+        run: |
+          echo "Checking Study Pro project..."
+          test -f settings.gradle.kts || test -f settings.gradle
+          test -f gradlew
+          test -d app
+          chmod +x gradlew
+
+      - name: Display build environment
+        run: |
+          java -version
+          ./gradlew --version
+
+      - name: Validate Gradle project
+        run: ./gradlew tasks --no-daemon
+
+      - name: Compile Study Pro
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Run available unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+        continue-on-error: false
+
+      - name: Verify APK
+        run: |
+          echo "Checking generated APK..."
+          find app/build/outputs/apk -name "*.apk" -type f
+          test -n "$(find app/build/outputs/apk -name '*.apk' -type f)"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Study-Pro-Android-APK
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Save build reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Study-Pro-Build-Reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
